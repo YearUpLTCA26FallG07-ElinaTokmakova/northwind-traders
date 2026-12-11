@@ -107,19 +107,13 @@ public class Product {
         this.discontinued = discontinued;
     }
 
+    /**
+     * Prints product id, name, price and units in stock
+     * @return data for each product
+     */
     @Override
     public String toString() {
-        return "Product{" +
-                "productId=" + productId +
-                ", productName='" + productName + '\'' +
-                ", supplierId=" + supplierId +
-                ", categoryId=" + categoryId +
-                ", quantityPerUnit='" + quantityPerUnit + '\'' +
-                ", unitPrice=" + unitPrice +
-                ", unitsInStock=" + unitsInStock +
-                ", unitsOnOrder=" + unitsOnOrder +
-                ", reorderLevel=" + reorderLevel +
-                ", discontinued=" + discontinued +
-                '}';
+        return String.format("""
+                %4d | %-40s | %20f | %5d""", productId, productName, unitPrice, unitsInStock);
     }
 }

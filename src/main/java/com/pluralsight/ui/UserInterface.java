@@ -1,24 +1,39 @@
 package com.pluralsight.ui;
 
-import com.pluralsight.ProductDAO;
+import com.pluralsight.data.CustomerDAO;
+import com.pluralsight.data.ProductDAO;
+import com.pluralsight.models.Customer;
 import com.pluralsight.models.Product;
 
 import java.util.List;
 
 public class UserInterface {
-    private ProductDAO productDAO = new ProductDAO();
-    private List<Product> northwindProducts;
+    private ProductDAO productDAO;
+    private CustomerDAO customerDAO;
+    private List<Product> products;
+    private List<Customer> customers;
+
+    public UserInterface(ProductDAO productDAO, CustomerDAO customerDAO) {
+        this.productDAO = productDAO;
+        this.customerDAO = customerDAO;
+    }
 
     /**
      * Loads products from database on program start
      */
     private void init() {
         try{
-            northwindProducts = productDAO.getProducts();
+            products = productDAO.getProducts();
         } catch (Exception e) {
-            System.out.println("There was an error: " + e.getMessage());
+            System.out.println("There was an error while loading products: " + e.getMessage());
+        }
+        try{
+            customers = customerDAO.getCustomers();
+        } catch (Exception e) {
+            System.out.println("There was an error while loading customers: " + e.getMessage());
         }
     }
+
     public void start() {
         try {
             init();
@@ -44,7 +59,7 @@ public class UserInterface {
     }
 
     /**
-     * Prints table header and product id, name, price and units in stock
+     * Prints products table header and product id, name, price and units in stock
      */
     public void displayAllProducts() {
         System.out.printf("""
@@ -52,11 +67,32 @@ public class UserInterface {
                 """, "Id", "Name", "Price", "Stock");
         System.out.printf("""
                 ----- ------------------------------------------ ---------------------- ------
-                """, "Id", "Name", "Price", "Stock");
-        northwindProducts.forEach(System.out::println);
+                """);
+
+        if (products != null) {
+            products.forEach(System.out::println);
+        } else {
+            System.out.println("No products found.");
+        }
     }
 
+    /**
+     * Prints customers table header and contact, company, city, country, and phone
+     */
     public void displayAllCustomers() {
+        System.out.printf("""
+                \n%-30s | %-30s | %-15s | %-15s | %-20s
+                """, "Contact name", "Company name", "City", "Country", "Phone");
+        System.out.println("------------------------------- " +
+                "-------------------------------- " +
+                "----------------- " +
+                "----------------- " +
+                "--------------------- ");
 
+        if (customers != null) {
+            customers.forEach(System.out::println);
+        } else {
+            System.out.println("No customers found.");
+        }
     }
 }

@@ -1,4 +1,4 @@
-package com.pluralsight;
+package com.pluralsight.data;
 
 import com.pluralsight.models.Product;
 import org.apache.commons.dbcp2.BasicDataSource;
@@ -12,6 +12,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class ProductDAO {
+
+    private DataManager dataManager;
+
+    public ProductDAO(DataManager dataManager) {
+        this.dataManager = dataManager;
+    }
 
     public List<Product> getProducts() throws SQLException {
         String sqlAllProducts = """
@@ -30,14 +36,8 @@ public class ProductDAO {
                 
                 FROM northwind.products;""";
 
-        BasicDataSource basicDataSource = new BasicDataSource();
-
-        basicDataSource.setUrl("jdbc:mysql://localhost:3306/sakila");
-        basicDataSource.setUsername("user1");
-        basicDataSource.setPassword("temppass1");
-
         List<Product> products = null;
-        try(Connection connection = basicDataSource.getConnection();
+        try(Connection connection = dataManager.getConnection();
             PreparedStatement statement = connection.prepareStatement(sqlAllProducts);
             ResultSet resultSet = statement.executeQuery()) {
 

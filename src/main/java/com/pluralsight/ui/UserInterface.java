@@ -81,10 +81,10 @@ public class UserInterface {
      */
     public void displayAllCustomers() {
         System.out.printf("""
-                \n%-30s | %-30s | %-15s | %-15s | %-20s
+                \n%-30s | %-40s | %-15s | %-15s | %-20s
                 """, "Contact name", "Company name", "City", "Country", "Phone");
         System.out.println("------------------------------- " +
-                "-------------------------------- " +
+                "------------------------------------------ " +
                 "----------------- " +
                 "----------------- " +
                 "--------------------- ");

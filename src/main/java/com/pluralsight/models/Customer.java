@@ -62,7 +62,7 @@ public class Customer {
     @Override
     public String toString() {
         return String.format("""
-                %30s | %-30s | %15s | %15s | %20s""",
+                %-30s | %-40s | %-15s | %-15s | %-20s""",
                 contactName, companyName, city, country, phone);
     }
 }

@@ -29,7 +29,7 @@ public class CustomerDAO {
 
     public List<Customer> getCustomers() throws SQLException {
         String sqlAllCustomers = """
-         
+                
                 SELECT
                 contactName,
                 companyName,
@@ -39,25 +39,24 @@ public class CustomerDAO {
                 
                 FROM northwind.customers;""";
 
-        List<Customer> customers = null;
-        try(Connection connection = dataManager.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sqlAllCustomers);
-            ResultSet resultSet = statement.executeQuery()) {
+        Connection connection = dataManager.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sqlAllCustomers);
+        ResultSet resultSet = statement.executeQuery();
 
-            customers = new ArrayList<>();
+        List<Customer> customers = new ArrayList<>();
 
-            while(resultSet.next()) {
-                String contactName = resultSet.getString(3);
-                String companyName = resultSet.getString(2);
-                String city = resultSet.getString(6);
-                String country = resultSet.getString(9);
-                String phone = resultSet.getString(10);
+        while (resultSet.next()) {
+            String contactName = resultSet.getString(1);
+            String companyName = resultSet.getString(2);
+            String city = resultSet.getString(3);
+            String country = resultSet.getString(4);
+            String phone = resultSet.getString(5);
 
-                Customer customer = new Customer(contactName, companyName, city, country, phone);
+            Customer customer = new Customer(contactName, companyName, city, country, phone);
 
-                customers.add(customer);
-            }
+            customers.add(customer);
         }
+
         return customers;
     }
 }

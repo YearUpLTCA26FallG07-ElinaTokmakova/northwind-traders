@@ -1,5 +1,6 @@
 package com.pluralsight.data;
 
+import com.pluralsight.models.Customer;
 import com.pluralsight.models.Product;
 import org.apache.commons.dbcp2.BasicDataSource;
 
@@ -36,12 +37,11 @@ public class ProductDAO {
                 
                 FROM northwind.products;""";
 
-        List<Product> products = null;
-        try(Connection connection = dataManager.getConnection();
-            PreparedStatement statement = connection.prepareStatement(sqlAllProducts);
-            ResultSet resultSet = statement.executeQuery()) {
+        Connection connection = dataManager.getConnection();
+        PreparedStatement statement = connection.prepareStatement(sqlAllProducts);
+        ResultSet resultSet = statement.executeQuery();
 
-            products = new ArrayList<>();
+            List<Product> products = new ArrayList<>();
 
             while(resultSet.next()) {
                 int productId = resultSet.getInt(1);
@@ -61,7 +61,6 @@ public class ProductDAO {
 
                 products.add(product);
             }
-        }
         return products;
     }
 }
